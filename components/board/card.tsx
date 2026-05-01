@@ -1,6 +1,7 @@
 "use client";
 
 import { Draggable } from "@hello-pangea/dnd";
+import { CloseIcon } from "./icons";
 import { type BoardCard } from "@/lib/types";
 
 type CardProps = {
@@ -31,30 +32,23 @@ export function CardItem({ card, index, onEdit, onDelete }: CardProps) {
           role="button"
           tabIndex={0}
         >
-          <div className="absolute right-2 top-2">
-            <button
-              type="button"
-              onClick={(event) => {
-                event.stopPropagation();
-                onDelete(card);
-              }}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-              title="Delete card"
-              aria-label="Delete card"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path
-                  d="M6 6l12 12M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onDelete(card);
+            }}
+            className="absolute right-2 top-2 inline-flex h-7 w-7 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-500 shadow-sm transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+            title="Delete card"
+            aria-label="Delete card"
+          >
+            <CloseIcon size={14} />
+          </button>
 
           <h4 className="pr-10 text-sm font-semibold text-zinc-900">{card.title}</h4>
-          <p className="mt-2 text-sm text-zinc-600">{card.description || "No description"}</p>
+          <p className="mt-2 text-sm text-zinc-600">
+            {card.description || "No description"}
+          </p>
         </article>
       )}
     </Draggable>

@@ -12,8 +12,10 @@ type TokenPayload = {
 
 function getJwtSecret() {
   const secret = process.env.JWT_SECRET;
-
-  return encoder.encode(secret!);
+  if (!secret) {
+    throw new Error("JWT_SECRET is not set");
+  }
+  return encoder.encode(secret);
 }
 
 export async function signAuthToken(payload: TokenPayload) {

@@ -111,8 +111,6 @@ export async function updateCardAction(
   if (current.columnId !== parsed.data.columnId) {
     await normalizeCardOrder(current.columnId);
     await normalizeCardOrder(parsed.data.columnId);
-  } else {
-    await normalizeCardOrder(current.columnId);
   }
 
   revalidatePath("/");
