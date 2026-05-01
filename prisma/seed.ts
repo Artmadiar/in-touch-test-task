@@ -4,23 +4,17 @@ import { getSeedPassword, getSeedUsername } from "../lib/seed-defaults";
 
 const prisma = new PrismaClient();
 
-/** Три колонки и по одной типовой карточке в каждой (ТЗ). */
+const DEFAULT_CARDS = [
+  { title: "сыр чеддер", description: "" },
+  { title: "лосось в банке", description: "" },
+  { title: "сироп клюквенный", description: "" },
+] as const;
+
+/** Три колонки, в каждой три типовые карточки (ТЗ). */
 const SEED_COLUMNS = [
-  {
-    title: "Backlog",
-    order: 0,
-    cards: [{ title: "сыр чеддер", description: "" }],
-  },
-  {
-    title: "В процессе",
-    order: 1,
-    cards: [{ title: "лосось в банке", description: "" }],
-  },
-  {
-    title: "Сделано",
-    order: 2,
-    cards: [{ title: "сироп клюквенный", description: "" }],
-  },
+  { title: "Backlog", order: 0, cards: DEFAULT_CARDS },
+  { title: "В процессе", order: 1, cards: DEFAULT_CARDS },
+  { title: "Сделано", order: 2, cards: DEFAULT_CARDS },
 ] as const;
 
 async function seedUser() {
