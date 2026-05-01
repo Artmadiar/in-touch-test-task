@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# In Touch - Test Task
 
-## Getting Started
+Канбан-доска на Next.js + Prisma + SQLite.
 
-First, run the development server:
+## Технологии
+
+- Next.js (App Router, TypeScript)
+- Prisma ORM + SQLite
+- JWT auth (HttpOnly cookie)
+- Drag-and-drop: `@hello-pangea/dnd`
+- Tailwind CSS
+
+## Запуск через Docker (как в ТЗ)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git pull
+cp example.env .env
+nano .env
+docker compose up -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+В `.env` задаются как минимум:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **`DATABASE_URL`** — путь к файлу SQLite (относительно каталога `prisma/`), например `file:./dev.db`
+- **`JWT_SECRET`** — секрет подписи cookie
+- **`SEED_USERNAME`**, **`SEED_PASSWORD`** — учётная запись, создаваемая при сиде (если переменную не задать, подставляется **`user`**)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+После первого запуска автоматически:
 
-## Learn More
+- пользователь из **`SEED_USERNAME`** с паролем из **`SEED_PASSWORD`** (по умолчанию пара `user` / `user`);
+- три колонки **Backlog**, **В процессе**, **Сделано**, если их ещё нет;
+- по одной типовой карточке в каждой: **сыр чеддер**, **лосось в банке**, **сироп клюквенный**.
 
-To learn more about Next.js, take a look at the following resources:
+Приложение доступно на [http://localhost:3000](http://localhost:3000).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Локальный запуск без Docker
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+cp example.env .env
+npm install
+npm run db:generate
+npm run db:push
+npm run db:seed
+npm run dev
+```
 
-## Deploy on Vercel
+## Авторизация
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Логин и пароль — как в **`SEED_USERNAME`** / **`SEED_PASSWORD`** из `.env` (в `example.env` по умолчанию **`user`** / **`user`**)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Основные возможности
+
+- Перемещение карточек между колонками drag-and-drop.
+- При создании и редактировании карточки — выпадающий список с названиями колонок.
+- Перемещение колонок drag-and-drop.
+- CRUD карточек (создание, редактирование, удаление).
+- CRUD колонок (добавление, переименование, удаление).
