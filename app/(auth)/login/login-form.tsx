@@ -17,12 +17,6 @@ export function LoginForm({ defaultUsername, defaultPassword }: LoginFormProps) 
     <main className="flex min-h-screen items-center justify-center bg-zinc-100 p-4">
       <div className="w-full max-w-md rounded-xl border border-zinc-200 bg-white p-6 shadow-sm">
         <h1 className="text-2xl font-semibold text-zinc-900">Sign in</h1>
-        <p className="mt-1 text-sm text-zinc-500">
-          Defaults match <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs">SEED_USERNAME</code>{" "}
-          and <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs">SEED_PASSWORD</code> in{" "}
-          <code className="rounded bg-zinc-100 px-1 py-0.5 text-xs">.env</code> — each defaults to{" "}
-          <span className="font-medium text-zinc-700">user</span> if unset.
-        </p>
 
         <form action={action} className="mt-6 space-y-4">
           <div className="space-y-1">
